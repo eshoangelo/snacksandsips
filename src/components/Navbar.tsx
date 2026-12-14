@@ -26,6 +26,7 @@ export default function Navbar() {
     { label: "The Boards", href: "/boards" },
     { label: "The Sips", href: "/sips" },
     { label: "Gallery", href: "/gallery" },
+    { label: "Reviews", href: "/reviews" },
     { label: "Contact", href: "/contact" },
   ];
 
@@ -50,12 +51,12 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`nav-link text-sm tracking-[0.15em] uppercase transition-colors duration-300 ${
+              className={`nav-link whitespace-nowrap text-sm tracking-[0.15em] uppercase transition-colors duration-300 ${
                 pathname === link.href
                   ? "text-gold"
                   : "text-cream/80 hover:text-gold"
@@ -69,7 +70,7 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-2"
+          className="lg:hidden flex flex-col gap-1.5 p-2"
           aria-label="Toggle menu"
         >
           <span
@@ -92,7 +93,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-500 ${
+        className={`lg:hidden overflow-hidden transition-all duration-500 ${
           mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >

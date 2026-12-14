@@ -18,6 +18,7 @@ export default function Footer() {
               { label: "Boards", href: "/boards" },
               { label: "Sips", href: "/sips" },
               { label: "Gallery", href: "/gallery" },
+              { label: "Reviews", href: "/reviews" },
               { label: "Contact", href: "/contact" },
             ].map((link) => (
               <Link
