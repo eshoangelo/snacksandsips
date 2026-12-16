@@ -10,6 +10,7 @@ const MENU_LABELS: Record<string, string> = {
   "taste-of-back-home-savory": "Taste of Back Home Savory",
   "taste-of-back-home-sweet": "Taste of Back Home Sweet",
   "frozen-cocktails-mocktails": "Frozen Cocktails/Mocktails",
+  "scoopable-cookies-ice-cream": "Scoopable Cookies & Ice Cream",
 };
 const EVENT_TYPE_LABELS: Record<string, string> = {
   "wedding": "Wedding",

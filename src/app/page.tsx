@@ -3,6 +3,7 @@ import Image from "next/image";
 import SmartVideo from "@/components/SmartVideo";
 import SipsCarousel from "@/components/SipsCarousel";
 import ReviewsSection from "@/components/ReviewsSection";
+import CookiesSection from "@/components/CookiesSection";
 
 // Publishing or removing a review refreshes this page right away; this is a fallback.
 export const revalidate = 3600;
@@ -102,6 +103,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ───── Scoopable Cookies & Ice Cream ───── */}
+      <CookiesSection />
 
       {/* ───── Boards Teaser ───── */}
       <section className="py-24 md:py-32 marble-bg">
