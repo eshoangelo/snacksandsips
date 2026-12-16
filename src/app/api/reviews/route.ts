@@ -87,5 +87,6 @@ export async function POST(req: Request) {
     );
   }
 
-  return NextResponse.json({ success: true });
+  // pending: saved for the owner to publish, so the guest can be told it may appear on the site.
+  return NextResponse.json({ success: true, pending: Boolean(action) });
 }

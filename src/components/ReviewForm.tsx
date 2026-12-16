@@ -20,6 +20,7 @@ export default function ReviewForm() {
     website: "", // honeypot, hidden from people
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [pending, setPending] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [attempted, setAttempted] = useState(false);
 
@@ -43,11 +44,12 @@ export default function ReviewForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      const data: unknown = await res.json().catch(() => null);
       if (res.ok) {
+        setPending(typeof data === "object" && data !== null && "pending" in data && data.pending === true);
         setStatus("success");
         return;
       }
-      const data: unknown = await res.json().catch(() => null);
       const message =
         typeof data === "object" && data !== null && "error" in data && typeof data.error === "string"
           ? data.error
@@ -73,7 +75,7 @@ export default function ReviewForm() {
           <p className="text-charcoal/70 text-lg">
             We truly appreciate you taking the time to share your experience.
           </p>
-          {form.canFeature && (
+          {pending && (
             <p className="text-charcoal/50 text-sm mt-4">
               Once it&apos;s approved, your review will appear on our website.
             </p>
