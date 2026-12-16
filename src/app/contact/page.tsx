@@ -1,9 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import DatePicker from "@/components/DatePicker";
 import TimePicker from "@/components/TimePicker";
+
+const MENU_OPTIONS = [
+  { value: "halal", label: "Halal" },
+  { value: "taste-of-back-home-savory", label: "Taste of Back Home Savory" },
+  { value: "taste-of-back-home-sweet", label: "Taste of Back Home Sweet" },
+  { value: "frozen-cocktails-mocktails", label: "Frozen Cocktails/Mocktails" },
+  { value: "scoopable-cookies-ice-cream", label: "Scoopable Cookies & Ice Cream" },
+];
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -21,6 +29,14 @@ export default function ContactPage() {
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [attempted, setAttempted] = useState(false);
+
+  // "Book" buttons elsewhere link here with ?menu=<option> to preselect the menu.
+  useEffect(() => {
+    const menu = new URLSearchParams(window.location.search).get("menu");
+    if (menu && MENU_OPTIONS.some((option) => option.value === menu)) {
+      setForm((prev) => ({ ...prev, menuSelection: menu }));
+    }
+  }, []);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -241,13 +257,21 @@ export default function ContactPage() {
                       className="w-full border-b border-charcoal/20 bg-transparent py-3 text-charcoal focus:border-gold focus:outline-none transition-colors"
                     >
                       <option value="">Select a menu</option>
-                      <option value="halal">Halal</option>
-                      <option value="taste-of-back-home-savory">Taste of Back Home Savory</option>
-                      <option value="taste-of-back-home-sweet">Taste of Back Home Sweet</option>
-                      <option value="frozen-cocktails-mocktails">Frozen Cocktails/Mocktails</option>
+                      {MENU_OPTIONS.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                     {attempted && !form.menuSelection && (
                       <p className="text-red-400 text-xs mt-1">Please select a menu.</p>
+                    )}
+                    {form.menuSelection === "scoopable-cookies-ice-cream" && (
+                      <p className="mt-3 text-charcoal/50 text-xs leading-relaxed">
+                        Please note: a dedicated electrical circuit is required exclusively for
+                        our oven. No other high powered appliances may share this circuit during
+                        service.
+                      </p>
                     )}
                     {form.menuSelection === "frozen-cocktails-mocktails" && (
                       <div className="mt-6">

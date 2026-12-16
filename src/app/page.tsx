@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SmartVideo from "@/components/SmartVideo";
 import SipsCarousel from "@/components/SipsCarousel";
+import CookiesSection from "@/components/CookiesSection";
 
 export default function Home() {
   return (
@@ -185,6 +186,9 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* ───── Scoopable Cookies & Ice Cream ───── */}
+      <CookiesSection />
 
       {/* ───── CTA ───── */}
       <section className="py-24 md:py-32 marble-bg text-center">
