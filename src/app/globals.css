@@ -226,3 +226,11 @@ body {
 .thin-scroll::-webkit-scrollbar-thumb:hover {
   background-color: #c9a84c;
 }
+
+/* Sideways swipe rows without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,3 +1,5 @@
+import { Resend } from "resend";
+
 export const EMAIL_FROM = "Snacks & Sips <snacksnsips@ironcloudsolution.com>";
 export const ADMIN_EMAIL = "snacksnsipsmi@gmail.com";
 
@@ -12,11 +14,28 @@ export function escapeHtml(value: string) {
 
 export type EmailRow = { label: string; value: string };
 
+/** A button under the rows, e.g. a link for the owner to act on. */
+export type EmailAction = { label: string; href: string; note?: string };
+
 /**
  * Branded admin notification email. Row values are plain text: they are
  * escaped here (and line breaks kept), so callers pass user input as-is.
  */
-export function renderBrandedEmail(heading: string, rows: EmailRow[]) {
+export function renderBrandedEmail(heading: string, rows: EmailRow[], action?: EmailAction) {
+  const actionHtml = action
+    ? `
+                <tr>
+                  <td align="center" style="padding:0 40px 40px;">
+                    <a href="${escapeHtml(action.href)}" style="display:inline-block;background-color:#c9a84c;color:#111111;font-family:Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;padding:16px 32px;">${escapeHtml(action.label)}</a>${
+                      action.note
+                        ? `
+                    <p style="margin:16px 0 0;font-family:Arial,sans-serif;font-size:12px;color:#888888;line-height:1.6;">${escapeHtml(action.note)}</p>`
+                        : ""
+                    }
+                  </td>
+                </tr>`
+    : "";
+
   const rowsHtml = rows
     .map(
       (row, i) => `
@@ -62,7 +81,7 @@ export function renderBrandedEmail(heading: string, rows: EmailRow[]) {
                     <table width="100%" cellpadding="0" cellspacing="0">${rowsHtml}
                     </table>
                   </td>
-                </tr>
+                </tr>${actionHtml}
                 <tr>
                   <td style="padding:0 40px 40px;">
                     <table width="100%" cellpadding="0" cellspacing="0">
@@ -80,4 +99,33 @@ export function renderBrandedEmail(heading: string, rows: EmailRow[]) {
       </body>
       </html>
     `;
+}
+
+/**
+ * Emails the owner. On a local computer without RESEND_API_KEY, the email is
+ * saved to .data/emails/ instead of sent, so forms can be tried out.
+ */
+export async function sendAdminEmail(message: {
+  subject: string;
+  html: string;
+  replyTo?: string;
+}): Promise<{ error: unknown }> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key && !process.env.VERCEL) {
+    const { mkdir, writeFile } = await import("node:fs/promises");
+    const dir = `${process.cwd()}/.data/emails`;
+    await mkdir(dir, { recursive: true });
+    const file = `${dir}/${new Date().toISOString().replace(/[:.]/g, "-")}.html`;
+    await writeFile(file, message.html);
+    console.log(`[local] "${message.subject}" not sent (no RESEND_API_KEY). Saved to ${file}`);
+    return { error: null };
+  }
+  const { error } = await new Resend(key).emails.send({
+    from: EMAIL_FROM,
+    to: ADMIN_EMAIL,
+    subject: message.subject,
+    html: message.html,
+    ...(message.replyTo ? { replyTo: message.replyTo } : {}),
+  });
+  return { error };
 }

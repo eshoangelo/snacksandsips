@@ -1,9 +1,7 @@
-import { Resend } from "resend";
 import { NextResponse } from "next/server";
-import { ADMIN_EMAIL, EMAIL_FROM, renderBrandedEmail } from "@/lib/email";
+import { renderBrandedEmail, sendAdminEmail, type EmailAction } from "@/lib/email";
 import { readJsonObject, readText } from "@/lib/form";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { createReview, displayName } from "@/lib/reviews";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME = 100;
@@ -44,18 +42,41 @@ export async function POST(req: Request) {
 
   const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
 
-  const { error } = await resend.emails.send({
-    from: EMAIL_FROM,
-    to: ADMIN_EMAIL,
-    ...(email ? { replyTo: email } : {}),
+  // Reviews the guest agreed to share are saved so the owner can publish them
+  // from the email. If saving fails, the email still goes out.
+  let action: EmailAction | undefined;
+  if (canFeature) {
+    try {
+      const saved = await createReview({ name, email, rating, text: review });
+      if (saved) {
+        const link = new URL("/reviews/manage", req.url);
+        link.searchParams.set("id", saved.id);
+        link.searchParams.set("token", saved.token);
+        action = {
+          label: "Review & publish",
+          href: link.toString(),
+          note: `Opens a private page where you can put this review on the website (shown as "${displayName(name)}"). Nothing goes live until you tap Publish.`,
+        };
+      }
+    } catch (err) {
+      console.error("Could not save review:", err);
+    }
+  }
+
+  const { error } = await sendAdminEmail({
     subject: `New ${rating}-star review from ${name}`,
-    html: renderBrandedEmail("New Review Received", [
-      { label: "Rating", value: `${stars}  (${rating} of 5)` },
-      { label: "Name", value: name },
-      { label: "Email", value: email || "Not provided" },
-      { label: "OK to feature on website", value: canFeature ? "Yes" : "No, keep private" },
-      { label: "Review", value: review },
-    ]),
+    replyTo: email || undefined,
+    html: renderBrandedEmail(
+      "New Review Received",
+      [
+        { label: "Rating", value: `${stars}  (${rating} of 5)` },
+        { label: "Name", value: name },
+        { label: "Email", value: email || "Not provided" },
+        { label: "OK to feature on website", value: canFeature ? "Yes" : "No, keep private" },
+        { label: "Review", value: review },
+      ],
+      action
+    ),
   });
 
   if (error) {

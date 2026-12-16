@@ -2,6 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import SmartVideo from "@/components/SmartVideo";
 import SipsCarousel from "@/components/SipsCarousel";
+import ReviewsSection from "@/components/ReviewsSection";
+
+// Publishing or removing a review refreshes this page right away; this is a fallback.
+export const revalidate = 3600;
 
 export default function Home() {
   return (
@@ -185,6 +189,9 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* ───── Reviews ───── */}
+      <ReviewsSection />
 
       {/* ───── CTA ───── */}
       <section className="py-24 md:py-32 marble-bg text-center">
