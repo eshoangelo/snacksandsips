@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
+import SmartVideo from "@/components/SmartVideo";
 
 type Drink = { src: string; title: string; desc: string };
 
@@ -371,20 +372,12 @@ export default function SipsPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {[
-              { src: "/videos/PinkDrink.mov", label: "Pink Drink" },
-              { src: "/videos/YellowDrink.MOV", label: "Mango Slush" },
-              { src: "/videos/browndrink.MOV", label: "Chocolate Blend" },
+              { name: "pink-drink", label: "Pink Drink" },
+              { name: "mango-slush", label: "Mango Slush" },
+              { name: "chocolate-blend", label: "Chocolate Blend" },
             ].map((v, i) => (
               <div key={i} className="overflow-hidden h-64 md:h-96 relative group">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover"
-                >
-                  <source src={v.src} type="video/mp4" />
-                </video>
+                <SmartVideo name={v.name} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 to-transparent flex items-end justify-center pb-6">
                   <span className="font-serif text-lg text-white">{v.label}</span>
                 </div>

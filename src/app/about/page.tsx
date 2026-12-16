@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
+import SmartVideo from "@/components/SmartVideo";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -56,22 +57,22 @@ export default function AboutPage() {
                 delivering luxury you can taste and presentation you won&apos;t forget.
               </p>
 
-              <div className="flex gap-12">
+              <div className="grid grid-cols-3 gap-4 sm:flex sm:gap-12">
                 <div>
-                  <span className="font-serif text-3xl text-gold">100%</span>
-                  <p className="text-cream/50 text-sm mt-1 tracking-wider uppercase">
+                  <span className="font-serif text-2xl sm:text-3xl text-gold">100%</span>
+                  <p className="text-cream/50 text-xs sm:text-sm mt-1 tracking-wider uppercase">
                     Handcrafted
                   </p>
                 </div>
                 <div>
-                  <span className="font-serif text-3xl text-gold">Fresh</span>
-                  <p className="text-cream/50 text-sm mt-1 tracking-wider uppercase">
+                  <span className="font-serif text-2xl sm:text-3xl text-gold">Fresh</span>
+                  <p className="text-cream/50 text-xs sm:text-sm mt-1 tracking-wider uppercase">
                     Ingredients
                   </p>
                 </div>
                 <div>
-                  <span className="font-serif text-3xl text-gold">Faith</span>
-                  <p className="text-cream/50 text-sm mt-1 tracking-wider uppercase">
+                  <span className="font-serif text-2xl sm:text-3xl text-gold">Faith</span>
+                  <p className="text-cream/50 text-xs sm:text-sm mt-1 tracking-wider uppercase">
                     Centered
                   </p>
                 </div>
@@ -109,37 +110,13 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-3 gap-4">
               <div className="overflow-hidden h-64 md:h-80">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/videos/Cart.mov" type="video/mp4" />
-                </video>
+                <SmartVideo name="cart" className="w-full h-full object-cover" />
               </div>
               <div className="overflow-hidden h-64 md:h-80 mt-8">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/videos/PinkDrink.mov" type="video/mp4" />
-                </video>
+                <SmartVideo name="pink-drink" className="w-full h-full object-cover" />
               </div>
               <div className="overflow-hidden h-64 md:h-80">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/videos/MiddleEasternBoards.mov" type="video/mp4" />
-                </video>
+                <SmartVideo name="middle-eastern-boards" className="w-full h-full object-cover" />
               </div>
             </div>
           </div>

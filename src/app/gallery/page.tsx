@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import PageHeader from "@/components/PageHeader";
+import SmartVideo from "@/components/SmartVideo";
 
 const images = [
   { src: "/images/JC6A0348.jpeg", alt: "Honey drizzle on charcuterie board" },
@@ -68,23 +69,15 @@ export default function GalleryPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {[
-              "/videos/HoneyOnBoard.mov",
-              "/videos/Cart.mov",
-              "/videos/MiddleEasternBoards.mov",
-              "/videos/PinkDrink.mov",
-              "/videos/YellowDrink.MOV",
-              "/videos/browndrink.MOV",
-            ].map((src, i) => (
+              "honey-on-board",
+              "cart",
+              "middle-eastern-boards",
+              "pink-drink",
+              "mango-slush",
+              "chocolate-blend",
+            ].map((name, i) => (
               <div key={i} className="overflow-hidden h-52 md:h-72">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover"
-                >
-                  <source src={src} type="video/mp4" />
-                </video>
+                <SmartVideo name={name} className="w-full h-full object-cover" />
               </div>
             ))}
           </div>

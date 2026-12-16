@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
+import SmartVideo from "@/components/SmartVideo";
 
 export const metadata: Metadata = {
   title: "Our Boards",
@@ -47,15 +48,7 @@ export default function BoardsPage() {
           {/* Board Image + Items */}
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="overflow-hidden">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-[400px] md:h-[500px] object-cover"
-              >
-                <source src="/videos/C9406.mov" type="video/mp4" />
-              </video>
+              <SmartVideo name="c9406" className="w-full h-[400px] md:h-[500px] object-cover" />
             </div>
             <div>
               <div className="w-10 h-[1px] bg-gold mb-6" />
@@ -292,15 +285,7 @@ export default function BoardsPage() {
               </Link>
             </div>
             <div className="overflow-hidden">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-[400px] md:h-[500px] object-cover"
-              >
-                <source src="/videos/C9409.mov" type="video/mp4" />
-              </video>
+              <SmartVideo name="c9409" className="w-full h-[400px] md:h-[500px] object-cover" />
             </div>
           </div>
         </div>

@@ -18,6 +18,20 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Never let the page slide sideways on phones */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Background videos: no iPhone play button or controls on top of them
+   (Low Power Mode shows one when autoplay is paused) */
+.bg-video::-webkit-media-controls,
+.bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
