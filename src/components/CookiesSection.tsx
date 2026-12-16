@@ -34,7 +34,7 @@ function ChoiceList({ title, items }: { title: string; items: string[] }) {
 /** Home page: the scoopable cookies & ice cream dessert cart. */
 export default function CookiesSection() {
   return (
-    <section id="cookies" className="scroll-mt-20 py-24 md:py-32 marble-bg">
+    <section id="cookies" className="scroll-mt-20 py-24 md:py-32 marble-bg border-b border-gold/25">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-14 md:mb-20">
           <p className="flex items-center justify-center gap-3 text-gold-dark tracking-[0.3em] uppercase text-sm mb-4">

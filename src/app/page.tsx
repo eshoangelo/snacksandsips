@@ -100,6 +100,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───── Scoopable Cookies & Ice Cream ───── */}
+      <CookiesSection />
+
       {/* ───── Boards Teaser ───── */}
       <section className="py-24 md:py-32 marble-bg">
         <div className="max-w-7xl mx-auto px-6 text-center">
@@ -186,9 +189,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
-      {/* ───── Scoopable Cookies & Ice Cream ───── */}
-      <CookiesSection />
 
       {/* ───── CTA ───── */}
       <section className="py-24 md:py-32 marble-bg text-center">
