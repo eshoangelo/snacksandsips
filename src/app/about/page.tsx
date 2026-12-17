@@ -5,6 +5,7 @@ import SmartVideo from "@/components/SmartVideo";
 
 export const metadata: Metadata = {
   title: "About Us",
+  alternates: { canonical: "/about" },
   description:
     "Learn the story behind Snacks & Sips — where nostalgic Middle Eastern flavors meet luxury charcuterie and handcrafted drinks.",
   openGraph: {

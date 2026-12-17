@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import SmartVideo from "@/components/SmartVideo";
@@ -7,6 +8,11 @@ import CookiesSection from "@/components/CookiesSection";
 
 // Publishing or removing a review refreshes this page right away; this is a fallback.
 export const revalidate = 3600;
+
+// Canonical lives on the page, not the root layout, so other routes don't inherit "/".
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

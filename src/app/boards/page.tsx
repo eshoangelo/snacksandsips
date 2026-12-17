@@ -6,6 +6,7 @@ import SmartVideo from "@/components/SmartVideo";
 
 export const metadata: Metadata = {
   title: "Our Boards",
+  alternates: { canonical: "/boards" },
   description:
     "Explore our luxury charcuterie boards — classic spreads, Middle Eastern-inspired arrangements, and custom creations for every occasion.",
   openGraph: {

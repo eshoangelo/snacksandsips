@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Our Sips",
+  alternates: { canonical: "/sips" },
   description:
     "Handcrafted frozen cocktails and mocktails with bold, nostalgic flavors. From classic coffee to tropical slushes — every sip is an experience.",
   openGraph: {

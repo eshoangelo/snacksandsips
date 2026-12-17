@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact Us",
+  alternates: { canonical: "/contact" },
   description:
     "Ready to bring Snacks & Sips to your next event? Inquire about our luxury charcuterie boards and handcrafted drinks for weddings, corporate events, and more.",
   openGraph: {

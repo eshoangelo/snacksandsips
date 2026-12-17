@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import ReviewCard, { RatingSummary } from "@/components/ReviewCard";
 import ReviewForm from "@/components/ReviewForm";
@@ -5,6 +6,11 @@ import { getPublishedReviews } from "@/lib/reviews";
 
 // Publishing or removing a review refreshes this page right away; this is a fallback.
 export const revalidate = 3600;
+
+// On the page, not the layout, so the private /reviews/manage page doesn't inherit it.
+export const metadata: Metadata = {
+  alternates: { canonical: "/reviews" },
+};
 
 export default async function ReviewsPage() {
   const reviews = await getPublishedReviews();
