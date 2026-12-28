@@ -25,6 +25,7 @@ export default function Navbar() {
     { label: "About", href: "/about" },
     { label: "The Boards", href: "/boards" },
     { label: "The Sips", href: "/sips" },
+    { label: "The Sweets", href: "/sweets" },
     { label: "Gallery", href: "/gallery" },
     { label: "Reviews", href: "/reviews" },
     { label: "Contact", href: "/contact" },
@@ -51,7 +52,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8">
           {links.map((link) => (
             <Link
               key={link.href}

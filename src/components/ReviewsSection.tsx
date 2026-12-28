@@ -9,7 +9,7 @@ export default async function ReviewsSection() {
   const shown = reviews.slice(0, 3);
 
   return (
-    <section className="py-24 md:py-32 bg-charcoal border-t border-gold/10">
+    <section className="pt-12 pb-24 md:pt-16 md:pb-32 bg-charcoal border-t border-gold/10">
       <div className="max-w-7xl mx-auto px-6 text-center">
         <p className="text-gold tracking-[0.3em] uppercase text-sm mb-4">Kind Words</p>
         <h2 className="font-serif text-4xl md:text-6xl text-white mb-6">What Our Guests Say</h2>

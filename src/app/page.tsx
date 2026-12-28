@@ -54,14 +54,23 @@ export default function Home() {
             </h1>
           </div>
 
+          {/* Black shadow hugs the letters so the slogan reads over any frame of the video */}
           <p
-            className="animate-fade-in-up-delay-1 mt-8 text-lg md:text-xl tracking-[0.2em] uppercase font-light max-w-xl gold-shimmer"
+            className="animate-fade-in-up-delay-1 mt-8 text-lg md:text-2xl tracking-[0.15em] uppercase font-semibold max-w-[19rem] md:max-w-none md:whitespace-nowrap"
             style={{
-              WebkitTextStroke: "0.3px rgba(0,0,0,0.3)",
-              filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.55))",
+              filter:
+                "drop-shadow(0 0 1px rgba(0,0,0,0.9)) drop-shadow(0 1px 2px rgba(0,0,0,0.8)) drop-shadow(0 0 8px rgba(0,0,0,0.7))",
             }}
           >
-            Luxury Charcuterie &middot; Frozen Cocktails &amp; Mocktails
+            <span
+              className="gold-shimmer"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, #e0c063, #f5e2a0, #e8cb74, #f5e2a0, #e0c063)",
+              }}
+            >
+              Elevated Indulgences for Every Occasion
+            </span>
           </p>
 
           <Link
@@ -169,7 +178,7 @@ export default function Home() {
       </section>
 
       {/* ───── Sips Teaser ───── */}
-      <section className="py-24 md:py-32 bg-charcoal">
+      <section className="pt-24 pb-12 md:pt-32 md:pb-16 bg-charcoal">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <p className="text-gold tracking-[0.3em] uppercase text-sm mb-4">
             Handcrafted Refreshments
@@ -181,11 +190,12 @@ export default function Home() {
 
           <div className="overflow-hidden rounded-sm mb-12 max-w-4xl mx-auto">
             <Image
-              src="/images/JC6A0643.JPEG"
-              alt="Snacks & Sips signature frozen drinks lineup"
-              width={1200}
-              height={500}
-              className="w-full h-[200px] md:h-[350px] object-cover object-bottom"
+              src="/images/slushie-lineup.jpg"
+              alt="Four Snacks & Sips frozen drinks in orange and blue, topped with citrus slices and flowers"
+              width={1290}
+              height={1707}
+              sizes="(min-width: 896px) 56rem, 100vw"
+              className="w-full aspect-[5/3] object-cover object-[50%_66%]"
             />
           </div>
 

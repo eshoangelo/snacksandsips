@@ -1,38 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import CenteredSwipeRow from "@/components/CenteredSwipeRow";
-import SmartVideo from "@/components/SmartVideo";
+import CookieVideos from "@/components/CookieVideos";
 
-const DRIZZLES = [
-  "Nutella",
-  "Chocolate Fudge",
-  "Biscoff Cookie Butter",
-  "Caramel",
-  "White Chocolate",
-  "Dulce de Leche",
-];
-const TOPPINGS = ["Marshmallows", "Fresh Strawberries", "Flaky Salt", "Sprinkles"];
-const VIDEOS = ["cookies-toppings", "cookies-scoop", "cookies-caramel"];
-
-function ChoiceList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div>
-      <p className="text-gold-dark tracking-[0.25em] uppercase text-xs mb-3">{title}</p>
-      <ul className="flex flex-wrap gap-2">
-        {items.map((item) => (
-          <li
-            key={item}
-            className="border border-gold/40 bg-white/60 px-3 py-1.5 text-sm text-charcoal/80"
-          >
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Home page: the scoopable cookies & ice cream dessert cart. */
+/** Home page teaser for the dessert cart. Drizzles, toppings and booking live on /sweets. */
 export default function CookiesSection() {
   return (
     <section id="cookies" className="scroll-mt-20 py-24 md:py-32 marble-bg border-b border-gold/25">
@@ -83,39 +53,18 @@ export default function CookiesSection() {
               favorite comfort dessert.
             </p>
 
-            <div className="mt-10 space-y-6">
-              <ChoiceList title="Drizzles" items={DRIZZLES} />
-              <ChoiceList title="Toppings" items={TOPPINGS} />
-            </div>
-
-            <p className="mt-10 border-l-2 border-gold pl-4 text-sm text-charcoal/60 leading-relaxed">
-              <span className="block text-charcoal/80 tracking-[0.2em] uppercase text-xs mb-1">
-                Please Note
-              </span>
-              A dedicated electrical circuit is required exclusively for our oven. No other
-              high powered appliances may share this circuit during service.
-            </p>
-
             <Link
-              href="/contact?menu=scoopable-cookies-ice-cream"
+              href="/sweets"
               className="inline-block mt-10 w-full sm:w-auto text-center bg-charcoal text-gold px-10 py-4 tracking-[0.2em] uppercase text-sm hover:bg-gold hover:text-charcoal transition-all duration-500 border border-charcoal hover:border-gold"
             >
-              Book the Dessert Cart
+              View All Sweets
             </Link>
           </div>
         </div>
 
-        {/* Phones: swipe row that opens on the middle video. Larger screens: three across. */}
-        <CenteredSwipeRow className="mt-20 -mx-6 px-6 md:mx-auto md:px-0 md:max-w-4xl flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {VIDEOS.map((name) => (
-            <div
-              key={name}
-              className="snap-center shrink-0 w-[62%] sm:w-[42%] md:w-auto aspect-[9/16] overflow-hidden bg-charcoal"
-            >
-              <SmartVideo name={name} className="w-full h-full object-cover" />
-            </div>
-          ))}
-        </CenteredSwipeRow>
+        <div className="mt-20">
+          <CookieVideos />
+        </div>
       </div>
     </section>
   );

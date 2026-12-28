@@ -17,6 +17,7 @@ export default function Footer() {
               { label: "About", href: "/about" },
               { label: "Boards", href: "/boards" },
               { label: "Sips", href: "/sips" },
+              { label: "Sweets", href: "/sweets" },
               { label: "Gallery", href: "/gallery" },
               { label: "Reviews", href: "/reviews" },
               { label: "Contact", href: "/contact" },
